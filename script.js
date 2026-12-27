@@ -255,27 +255,3 @@ function saveState() {
 
   localStorage.setItem("quizState", JSON.stringify(data));
 }
-const button = document.getElementById("themeToggle");
-
-// 保存されたテーマを読み込む
-let theme = localStorage.getItem("theme") || "light";
-
-// テーマを適用
-function applyTheme() {
-  document.documentElement.setAttribute("data-theme", theme);
-
-  button.textContent =
-    theme === "dark"
-      ? "☀️ ライトモード"
-      : "🌙 ダークモード";
-}
-
-// ボタンで切り替え
-button.addEventListener("click", () => {
-  theme = theme === "light" ? "dark" : "light";
-
-  localStorage.setItem("theme", theme);
-  applyTheme();
-});
-
-applyTheme();
