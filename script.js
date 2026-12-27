@@ -1,3 +1,4 @@
+
 const cover = document.getElementById("cover");
 const quizArea = document.getElementById("quizArea");
 const fileInput = document.getElementById("fileInput");
@@ -255,3 +256,27 @@ function saveState() {
 
   localStorage.setItem("quizState", JSON.stringify(data));
 }
+
+/* ---------- ダークモード（追加） ---------- */
+
+const themeToggle = document.getElementById("themeToggle");
+
+let currentTheme = localStorage.getItem("appTheme") || "light";
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", currentTheme);
+
+  themeToggle.textContent =
+    currentTheme === "dark" ? "☀️" : "🌙";
+}
+
+themeToggle.onclick = () => {
+  currentTheme =
+    currentTheme === "light" ? "dark" : "light";
+
+  localStorage.setItem("appTheme", currentTheme);
+
+  applyTheme();
+};
+
+applyTheme();
