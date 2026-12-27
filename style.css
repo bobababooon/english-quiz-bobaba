@@ -92,3 +92,30 @@ input {
   gap: 12px;
   flex-wrap: wrap;
 }
+/* ライトモード */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #222222;
+  --card-color: #f2f2f2;
+  --border-color: #dddddd;
+}
+
+/* ダークモード */
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #ffffff;
+  --card-color: #1e1e1e;
+  --border-color: #444444;
+}
+
+/* 共通設定 */
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: 0.2s;
+}
+
+.card {
+  background: var(--card-color);
+  border: 1px solid var(--border-color);
+}
