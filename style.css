@@ -1,3 +1,4 @@
+
 /* ---------- ベース ---------- */
 
 body {
@@ -91,4 +92,48 @@ input {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+/* ---------- ダークモード（追加） ---------- */
+
+:root {
+  --dark-bg: #121212;
+  --dark-text: #f1f1f1;
+  --dark-card: #242424;
+  --dark-input: #333333;
+  --dark-border: #555555;
+}
+
+[data-theme="dark"] body {
+  background: var(--dark-bg);
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] #quizArea {
+  background: var(--dark-card);
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] input {
+  background: var(--dark-input);
+  color: var(--dark-text);
+  border-color: var(--dark-border);
+}
+
+[data-theme="dark"] input::placeholder {
+  color: #aaaaaa;
+}
+
+/* ---------- ダークモード切り替えボタン ---------- */
+
+.theme-toggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 1000;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 23px;
 }
