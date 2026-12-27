@@ -14,7 +14,7 @@ button {
   border: none;
   border-radius: 14px;
   background: linear-gradient(180deg, #5fa8ff, #3f8cff);
-  color: white;
+  background-color: var(--bg-color);
   cursor: pointer;
   box-shadow: 0 6px 12px rgba(0,0,0,0.15);
 }
